@@ -1,6 +1,6 @@
 
 
-?    # Salon Management System
+ Salon Management System
 
 A full-stack salon booking and operations application. Customers browse services and book appointments online, stylists manage their own schedule, and administrators run the salon from one dashboard. Prices are in Rwandan francs (RWF) and payments use MTN Mobile Money and Airtel Money.
 
@@ -11,13 +11,7 @@ A full-stack salon booking and operations application. Customers browse services
 | Database | PostgreSQL (`salon_db`); H2 in memory for tests |
 | Payments | MTN MoMo and Airtel Money, with a demo mode for local testing |
 
-## Screenshots
-
-| Public homepage | Administrator sign-in | Stylist dashboard |
-| --- | --- | --- |
-| ![Homepage](./docs/screenshots/homepage.png) | ![Admin access](./docs/screenshots/admin-access.png) | ![Stylist dashboard](./docs/screenshots/stylist-dashboard.png) |
-
-## Features
+ Features
 
 - **Online booking** with live availability, so a stylist cannot be double-booked.
 - **Three workspaces:** public and customer area, stylist workspace, and administrator dashboard.
@@ -67,7 +61,7 @@ CREATE DATABASE salon_db;
 
 Hibernate creates the tables on first start. The `staff_services` table is also provided as a migration in `database/migrations/`.
 
-### 2. Backend
+ 2. Backend
 
 From the `salon-management` folder:
 
@@ -82,7 +76,7 @@ $env:PAYMENT_MODE = "demo"
 
 The API runs at `http://localhost:8081`. On an empty database it seeds a small catalogue of services and stylists.
 
-### 3. Frontend
+ 3. Frontend
 
 From the `salon management react` folder:
 
@@ -93,7 +87,7 @@ npm start
 
 The app opens at `http://localhost:3000` and uses `http://localhost:8081/api/v1` by default. Set `REACT_APP_API_URL` in a root `.env` file to change it.
 
-## Configuration
+ Configuration
 
 | Variable | Purpose | Default |
 | --- | --- | --- |
@@ -110,7 +104,7 @@ The app opens at `http://localhost:3000` and uses `http://localhost:8081/api/v1`
 
 Keep all secrets in the backend environment. Never put them in the React app or in source control.
 
-## Roles and access
+ Roles and access
 
 | Role | Can do |
 | --- | --- |
@@ -121,7 +115,7 @@ Keep all secrets in the backend environment. Never put them in the React app or 
 
 Public registration creates customer accounts only. Administrator accounts come from the backend environment settings.
 
-## REST API
+ REST API
 
 Base URL: `http://localhost:8081/api/v1`. All requests and responses use JSON.
 
@@ -149,14 +143,14 @@ Seven tables: `salon_services`, `stylists`, `customers`, `user_accounts`, `appoi
 Testing
 
 powershell
-# Backend (uses an in-memory H2 database)
+Backend (uses an in-memory H2 database)
 .\mvnw.cmd test
 
-# Frontend production build
+ Frontend production build
 npm run build
 
 
-## Known limitations
+ Known limitations
 
 - Inventory, expenses, settings and reviews are still stored in the browser rather than the API.
 - `ddl-auto=update` is used for local convenience; use reviewed migrations in production.
